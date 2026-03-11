@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+
+        - id: AURUS-SERVICE
+          uri: lb://AURUS-SERVICE
+          predicates:
+            - Path=/aurus/**
+
+        - id: ORDER-SERVICE
+          uri: lb://AURUS-SERVICE
+          predicates:
+            - Path=/demo/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
